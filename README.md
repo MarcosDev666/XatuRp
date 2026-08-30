@@ -44,8 +44,10 @@ carpeta `include/` de este repositorio.
 # 1. Coloca el plugin del MySQL en la carpeta plugins/
 cp mysql.so plugins/
 
-# 2. Crea la base de datos (las tablas se crean automáticamente al iniciar)
-mysql -u root -p -e "CREATE DATABASE xaturp CHARACTER SET utf8mb4;"
+# 2. Crea la base de datos y las tablas
+mysql -u root -p < xaturp.sql
+#    (alternativa: "CREATE DATABASE xaturp;" a secas -- el gamemode crea las
+#     tablas por su cuenta en OnGameModeInit con CREATE TABLE IF NOT EXISTS)
 
 # 3. Ajusta la conexion en gamemodes/bare.pwn (lineas 53-56)
 #    #define DB_HOST  "127.0.0.1"
@@ -81,7 +83,10 @@ En cuanto vuelvas a entrar ya tendrás `/setadmin` y el resto de comandos.
 
 ## Base de datos
 
-Cuatro tablas, creadas con `CREATE TABLE IF NOT EXISTS` en `OnGameModeInit`:
+Cuatro tablas, creadas con `CREATE TABLE IF NOT EXISTS` en `OnGameModeInit`.
+El esquema completo está en **[`xaturp.sql`](xaturp.sql)**, listo para importar
+con `mysql -u root -p < xaturp.sql`; sus definiciones son idénticas a las que
+construye el código, así que da igual cuál de los dos se ejecute primero:
 
 | Tabla | Contenido |
 |---|---|
